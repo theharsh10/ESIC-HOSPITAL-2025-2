@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ESIC Pune Hospital Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Header -->
+        <header class="dashboard-header">
+            <div class="header-content">
+                <div class="hospital-info">
+                    <i class="fas fa-hospital medical-icon"></i>
+                    <div>
+                        <h1>Dhanwantari Hospital (ESIC Pune)</h1>
+                        <p class="header-subtitle">Real-time Hospital Performance Dashboard</p>
+                    </div>
+                </div>
+                <div class="header-stats">
+                    <div class="header-stat">
+                        <span class="stat-label">Current Time</span>
+                        <span class="stat-value" id="currentTime"></span>
+                    </div>
+                    <div class="header-stat">
+                        <span class="stat-label">Last Updated</span>
+                        <span class="stat-value" id="lastUpdated"></span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation Tabs -->
+        <nav class="tab-navigation">
+            <div class="tab-container">
+                <button class="tab-btn active" data-tab="overview">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>Overview</span>
+                </button>
+                <button class="tab-btn" data-tab="opd">
+                    <i class="fas fa-user-md"></i>
+                    <span>OPD</span>
+                </button>
+                <button class="tab-btn" data-tab="ipd">
+                    <i class="fas fa-bed"></i>
+                    <span>IPD</span>
+                </button>
+                <button class="tab-btn" data-tab="icu">
+                    <i class="fas fa-heartbeat"></i>
+                    <span>ICU</span>
+                </button>
+                <button class="tab-btn" data-tab="laboratory">
+                    <i class="fas fa-flask"></i>
+                    <span>Laboratory</span>
+                </button>
+                <button class="tab-btn" data-tab="referral">
+                    <i class="fas fa-exchange-alt"></i>
+                    <span>Referral</span>
+                </button>
+                <button class="tab-btn" data-tab="alerts">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <span>Alerts</span>
+                </button>
+                <button class="tab-btn" data-tab="admin">
+                    <i class="fas fa-cog"></i>
+                    <span>Admin</span>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Filters Section -->
+        <div class="filters-section">
+            <div class="filters-container">
+                <div class="filter-group">
+                    <label for="timePeriod">Time Period</label>
+                    <select id="timePeriod" class="filter-select">
+                        <option value="day">Day</option>
+                        <option value="week">Week</option>
+                        <option value="month" selected>Month</option>
+                        <option value="quarter">Quarter</option>
+                        <option value="year">Year</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="specialization">Specialization</label>
+                    <select id="specialization" class="filter-select">
+                        <option value="all" selected>All Departments</option>
+                        <option value="general">General Medicine</option>
+                        <option value="surgery">Surgery</option>
+                        <option value="pediatrics">Pediatrics</option>
+                        <option value="gynecology">Gynecology</option>
+                        <option value="orthopedics">Orthopedics</option>
+                        <option value="cardiology">Cardiology</option>
+                        <option value="neurology">Neurology</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="dateFrom">Date From</label>
+                    <input type="date" id="dateFrom" class="filter-input">
+                </div>
+                <div class="filter-group">
+                    <label for="dateTo">Date To</label>
+                    <input type="date" id="dateTo" class="filter-input">
+                </div>
+                <div class="filter-group">
+                    <label for="city">City</label>
+                    <select id="city" class="filter-select">
+                        <option value="pune" selected>Pune</option>
+                        <option value="mumbai">Mumbai</option>
+                        <option value="delhi">Delhi</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="hospitalType">Hospital Type</label>
+                    <select id="hospitalType" class="filter-select">
+                        <option value="esic" selected>ESIC</option>
+                        <option value="government">Government</option>
+                        <option value="private">Private</option>
+                    </select>
+                </div>
+                <button class="apply-filters-btn">
+                    <i class="fas fa-filter"></i>
+                    Apply Filters
+                </button>
+            </div>
+        </div>
+
+        <!-- Tab Content Container -->
+        <div class="tab-content-container">
+            
+            <!-- Overview Tab -->
+            <div class="tab-content active" id="overview-content">
+                <div class="tab-header">
+                    <h2><i class="fas fa-tachometer-alt"></i> Hospital Command Center</h2>
+                    <div class="export-buttons">
+                        <button class="export-btn" data-format="csv">
+                            <i class="fas fa-file-csv"></i> CSV
+                        </button>
+                        <button class="export-btn" data-format="excel">
+                            <i class="fas fa-file-excel"></i> Excel
+                        </button>
+                        <button class="export-btn" data-format="pdf">
+                            <i class="fas fa-file-pdf"></i> PDF
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Key Metrics Cards -->
+                <div class="metrics-grid">
+                    <div class="metric-card primary">
+                        <div class="metric-icon">
+                            <i class="fas fa-user-md"></i>
+                        </div>
+                        <div class="metric-content">
+                            <h3 class="metric-value" id="totalOpdCheckIns">1,250</h3>
+                            <p class="metric-label">Total OPD Check-ins</p>
+                            <span class="metric-change positive">+12.5%</span>
+                        </div>
+                    </div>
+                    <div class="metric-card success">
+                        <div class="metric-icon">
+                            <i class="fas fa-user-plus"></i>
+                        </div>
+                        <div class="metric-content">
+                            <h3 class="metric-value" id="newRegistrations">180</h3>
+                            <p class="metric-label">New Registrations</p>
+                            <span class="metric-change positive">+8.3%</span>
+                        </div>
+                    </div>
+                    <div class="metric-card info">
+                        <div class="metric-icon">
+                            <i class="fas fa-prescription"></i>
+                        </div>
+                        <div class="metric-content">
+                            <h3 class="metric-value" id="onlinePrescriptions">950</h3>
+                            <p class="metric-label">Online Prescriptions</p>
+                            <span class="metric-change positive">+15.2%</span>
+                        </div>
+                    </div>
+                    <div class="metric-card warning">
+                        <div class="metric-icon">
+                            <i class="fas fa-pills"></i>
+                        </div>
+                        <div class="metric-content">
+                            <h3 class="metric-value" id="pharmacyIssues">890</h3>
+                            <p class="metric-label">Pharmacy Issues</p>
+                            <span class="metric-change positive">+6.7%</span>
+                        </div>
+                    </div>
+                    <div class="metric-card danger">
+                        <div class="metric-icon">
+                            <i class="fas fa-ambulance"></i>
+                        </div>
+                        <div class="metric-content">
+                            <h3 class="metric-value" id="emergencyCases">65</h3>
+                            <p class="metric-label">Emergency Cases</p>
+                            <span class="metric-change negative">-3.2%</span>
+                        </div>
+                    </div>
+                    <div class="metric-card secondary">
+                        <div class="metric-icon">
+                            <i class="fas fa-syringe"></i>
+                        </div>
+                        <div class="metric-content">
+                            <h3 class="metric-value" id="immunizations">85</h3>
+                            <p class="metric-label">Immunizations</p>
+                            <span class="metric-change positive">+4.1%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts Section -->
+                <div class="charts-section">
+                    <div class="chart-container">
+                        <div class="chart-header">
+                            <h3>Monthly Patient Footfall Trends</h3>
+                        </div>
+                        <canvas id="footfallChart"></canvas>
+                    </div>
+                    <div class="chart-container">
+                        <div class="chart-header">
+                            <h3>Bed Occupancy Rate</h3>
+                        </div>
+                        <canvas id="occupancyChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- OPD Tab -->
+            <div class="tab-content" id="opd-content">
+                <div class="tab-header">
+                    <h2><i class="fas fa-user-md"></i> OPD Module</h2>
+                    <div class="export-buttons">
+                        <button class="export-btn" data-format="csv">
+                            <i class="fas fa-file-csv"></i> CSV
+                        </button>
+                        <button class="export-btn" data-format="excel">
+                            <i class="fas fa-file-excel"></i> Excel
+                        </button>
+                        <button class="export-btn" data-format="pdf">
+                            <i class="fas fa-file-pdf"></i> PDF
+                        </button>
+                    </div>
+                </div>
+
+                <div class="opd-metrics-grid">
+                    <div class="metric-card">
+                        <h4>Check-ins by Specialty</h4>
+                        <canvas id="opdSpecialtyChart"></canvas>
+                    </div>
+                    <div class="metric-card">
+                        <h4>Gynecology OPD</h4>
+                        <canvas id="gynaecologyChart"></canvas>
+                    </div>
+                    <div class="metric-card full-width">
+                        <h4>OPD Trends Over Time</h4>
+                        <canvas id="opdTrendsChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- IPD Tab -->
+            <div class="tab-content" id="ipd-content">
+                <div class="tab-header">
+                    <h2><i class="fas fa-bed"></i> IPD Module</h2>
+                    <div class="export-buttons">
+                        <button class="export-btn" data-format="csv">
+                            <i class="fas fa-file-csv"></i> CSV
+                        </button>
+                        <button class="export-btn" data-format="excel">
+                            <i class="fas fa-file-excel"></i> Excel
+                        </button>
+                        <button class="export-btn" data-format="pdf">
+                            <i class="fas fa-file-pdf"></i> PDF
+                        </button>
+                    </div>
+                </div>
+
+                <div class="ipd-content-grid">
+                    <div class="metric-card">
+                        <h4>Patient Classification</h4>
+                        <canvas id="ipdClassificationChart"></canvas>
+                    </div>
+                    <div class="metric-card">
+                        <h4>Admissions by Ward</h4>
+                        <canvas id="admissionsByWardChart"></canvas>
+                    </div>
+                    <div class="metric-card">
+                        <h4>Bed Occupancy Heatmap</h4>
+                        <div class="occupancy-heatmap" id="occupancyHeatmap"></div>
+                    </div>
+                    <div class="metric-card">
+                        <h4>Operations Conducted</h4>
+                        <canvas id="operationsChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ICU Tab -->
+            <div class="tab-content" id="icu-content">
+                <div class="tab-header">
+                    <h2><i class="fas fa-heartbeat"></i> ICU Module</h2>
+                    <div class="export-buttons">
+                        <button class="export-btn" data-format="csv">
+                            <i class="fas fa-file-csv"></i> CSV
+                        </button>
+                        <button class="export-btn" data-format="excel">
+                            <i class="fas fa-file-excel"></i> Excel
+                        </button>
+                        <button class="export-btn" data-format="pdf">
+                            <i class="fas fa-file-pdf"></i> PDF
+                        </button>
+                    </div>
+                </div>
+
+                <div class="icu-content-grid">
+                    <div class="metric-card">
+                        <h4>ICU Bed Occupancy</h4>
+                        <div class="occupancy-gauge">
+                            <canvas id="icuOccupancyGauge"></canvas>
+                            <div class="gauge-info">
+                                <span class="current-occupancy">18/25</span>
+                                <span class="occupancy-percentage">72%</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <h4>Patient Classification</h4>
+                        <canvas id="icuClassificationChart"></canvas>
+                    </div>
+                    <div class="metric-card">
+                        <h4>ICU Outcomes</h4>
+                        <canvas id="icuOutcomesChart"></canvas>
+                    </div>
+                    <div class="metric-card full-width">
+                        <h4>Weekly ICU Trends</h4>
+                        <canvas id="icuTrendsChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Laboratory Tab -->
+            <div class="tab-content" id="laboratory-content">
+                <div class="tab-header">
+                    <h2><i class="fas fa-flask"></i> Laboratory Module</h2>
+                    <div class="export-buttons">
+                        <button class="export-btn" data-format="csv">
+                            <i class="fas fa-file-csv"></i> CSV
+                        </button>
+                        <button class="export-btn" data-format="excel">
+                            <i class="fas fa-file-excel"></i> Excel
+                        </button>
+                        <button class="export-btn" data-format="pdf">
+                            <i class="fas fa-file-pdf"></i> PDF
+                        </button>
+                    </div>
+                </div>
+
+                <div class="lab-content-grid">
+                    <div class="metric-card">
+                        <h4>Samples Collected</h4>
+                        <canvas id="samplesCollectedChart"></canvas>
+                    </div>
+                    <div class="metric-card">
+                        <h4>Samples Dispatched</h4>
+                        <canvas id="samplesDispatchedChart"></canvas>
+                    </div>
+                    <div class="metric-card">
+                        <h4>Positive Cases</h4>
+                        <canvas id="positiveCasesChart"></canvas>
+                    </div>
+                    <div class="metric-card full-width">
+                        <h4>Lab Workload Overview</h4>
+                        <canvas id="labWorkloadChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Referral Tab -->
+            <div class="tab-content" id="referral-content">
+                <div class="tab-header">
+                    <h2><i class="fas fa-exchange-alt"></i> Referral Module</h2>
+                    <div class="export-buttons">
+                        <button class="export-btn" data-format="csv">
+                            <i class="fas fa-file-csv"></i> CSV
+                        </button>
+                        <button class="export-btn" data-format="excel">
+                            <i class="fas fa-file-excel"></i> Excel
+                        </button>
+                        <button class="export-btn" data-format="pdf">
+                            <i class="fas fa-file-pdf"></i> PDF
+                        </button>
+                    </div>
+                </div>
+
+                <div class="referral-content-grid">
+                    <div class="metric-card">
+                        <h4>Referrals by Facility Type</h4>
+                        <canvas id="referralsByFacilityChart"></canvas>
+                    </div>
+                    <div class="metric-card">
+                        <h4>Monthly Referral Trends</h4>
+                        <canvas id="referralTrendsChart"></canvas>
+                    </div>
+                    <div class="metric-card full-width">
+                        <h4>Referral Flow Diagram</h4>
+                        <div class="referral-flow" id="referralFlowDiagram">
+                            <!-- Sankey diagram would be implemented here -->
+                            <div class="flow-item">
+                                <span class="flow-source">Dhanwantari Hospital</span>
+                                <span class="flow-arrow">→</span>
+                                <span class="flow-destination">Secondary Private (25)</span>
+                            </div>
+                            <div class="flow-item">
+                                <span class="flow-source">Dhanwantari Hospital</span>
+                                <span class="flow-arrow">→</span>
+                                <span class="flow-destination">Tertiary Private SST (18)</span>
+                            </div>
+                            <div class="flow-item">
+                                <span class="flow-source">Dhanwantari Hospital</span>
+                                <span class="flow-arrow">→</span>
+                                <span class="flow-destination">Government Hospital (12)</span>
+                            </div>
+                            <div class="flow-item">
+                                <span class="flow-source">Dhanwantari Hospital</span>
+                                <span class="flow-arrow">→</span>
+                                <span class="flow-destination">ESIC Hospital (8)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Alerts Tab -->
+            <div class="tab-content" id="alerts-content">
+                <div class="tab-header">
+                    <h2><i class="fas fa-exclamation-triangle"></i> Alerts & Notifications</h2>
+                    <div class="alert-controls">
+                        <button class="alert-btn" id="markAllRead">
+                            <i class="fas fa-check-double"></i> Mark All Read
+                        </button>
+                        <button class="alert-btn" id="refreshAlerts">
+                            <i class="fas fa-sync-alt"></i> Refresh
+                        </button>
+                    </div>
+                </div>
+
+                <div class="alerts-container">
+                    <div class="alert-item warning">
+                        <div class="alert-icon">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <div class="alert-content">
+                            <h4>ICU Bed Occupancy Warning</h4>
+                            <p>ICU Bed Occupancy at 72% - Monitor closely</p>
+                            <span class="alert-time">2 minutes ago</span>
+                        </div>
+                        <div class="alert-actions">
+                            <button class="action-btn primary">View Details</button>
+                            <button class="action-btn secondary">Assign Task</button>
+                        </div>
+                    </div>
+
+                    <div class="alert-item info">
+                        <div class="alert-icon">
+                            <i class="fas fa-info-circle"></i>
+                        </div>
+                        <div class="alert-content">
+                            <h4>Laboratory Pending Samples</h4>
+                            <p>Laboratory samples pending dispatch: 15</p>
+                            <span class="alert-time">15 minutes ago</span>
+                        </div>
+                        <div class="alert-actions">
+                            <button class="action-btn primary">View Details</button>
+                            <button class="action-btn secondary">Assign Task</button>
+                        </div>
+                    </div>
+
+                    <div class="alert-item success">
+                        <div class="alert-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="alert-content">
+                            <h4>Emergency Response Improvement</h4>
+                            <p>Emergency response time improved by 15%</p>
+                            <span class="alert-time">1 hour ago</span>
+                        </div>
+                        <div class="alert-actions">
+                            <button class="action-btn primary">View Report</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Admin Tab -->
+            <div class="tab-content" id="admin-content">
+                <div class="tab-header">
+                    <h2><i class="fas fa-cog"></i> Admin & Data Management</h2>
+                </div>
+
+                <div class="admin-content-grid">
+                    <div class="admin-section">
+                        <h3>Facility Master</h3>
+                        <div class="facility-master">
+                            <div class="master-item">
+                                <span class="master-label">Departments:</span>
+                                <span class="master-value">9</span>
+                            </div>
+                            <div class="master-item">
+                                <span class="master-label">Wards:</span>
+                                <span class="master-value">12</span>
+                            </div>
+                            <div class="master-item">
+                                <span class="master-label">Staff:</span>
+                                <span class="master-value">280</span>
+                            </div>
+                            <div class="master-item">
+                                <span class="master-label">Total Beds:</span>
+                                <span class="master-value">350</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="admin-section">
+                        <h3>KPI Targets vs Achievement</h3>
+                        <div class="kpi-targets">
+                            <div class="kpi-item">
+                                <span class="kpi-label">OPD Footfall</span>
+                                <div class="kpi-progress">
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 104%"></div>
+                                    </div>
+                                    <span class="kpi-values">1250/1200 (104%)</span>
+                                </div>
+                            </div>
+                            <div class="kpi-item">
+                                <span class="kpi-label">Bed Occupancy</span>
+                                <div class="kpi-progress">
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 97.5%"></div>
+                                    </div>
+                                    <span class="kpi-values">78/80 (97.5%)</span>
+                                </div>
+                            </div>
+                            <div class="kpi-item">
+                                <span class="kpi-label">Emergency Response (min)</span>
+                                <div class="kpi-progress">
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 118%"></div>
+                                    </div>
+                                    <span class="kpi-values">8.5/10 (118%)</span>
+                                </div>
+                            </div>
+                            <div class="kpi-item">
+                                <span class="kpi-label">Patient Satisfaction</span>
+                                <div class="kpi-progress">
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 104%"></div>
+                                    </div>
+                                    <span class="kpi-values">88/85 (104%)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="dashboard-footer">
+            <div class="footer-content">
+                <p>Copyright © DigiFacility Team – DPH_CoE</p>
+                <div class="footer-stats">
+                    <span>Dashboard Version: 1.0</span>
+                    <span>|</span>
+                    <span>Build: 2025.09.18</span>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner">
+            <div class="spinner"></div>
+            <p>Loading Dashboard...</p>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
